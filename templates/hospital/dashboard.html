@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">Hospital Dashboard</h3>
+        <div>
+            <a href="{{ url_for('patient.marketplace') }}" class="btn btn-primary btn-sm">Request Emergency Medicine</a>
+            <a href="{{ url_for('patient.blood_search') }}" class="btn btn-danger btn-sm">Request Emergency Blood</a>
+        </div>
+    </div>
+    <div class="mr-card p-3 mb-4">
+        <h5 class="fw-bold">Submitted Blood Requests</h5>
+        <table class="table table-sm">
+            <thead><tr><th>Code</th><th>Blood Group</th><th>Blood Bank</th><th>Status</th><th></th></tr></thead>
+            <tbody>{% for r in blood_requests %}<tr><td>{{ r.request_code }}</td><td>{{ r.blood_group }} {{ r.component }} ({{ r.units_requested }}u)</td><td>{{ r.blood_bank_name }}</td><td><span class="badge bg-danger">{{ r.status }}</span></td><td><a href="{{ url_for('patient.track', req_type='blood', req_id=r.id) }}" class="btn btn-sm btn-outline-danger">Track</a></td></tr>{% endfor %}</tbody>
+        </table>
+    </div>
+    <div class="mr-card p-3">
+        <h5 class="fw-bold">Submitted Medicine Requests</h5>
+        <table class="table table-sm">
+            <thead><tr><th>Code</th><th>Medicine</th><th>Pharmacy</th><th>Status</th><th></th></tr></thead>
+            <tbody>{% for r in med_requests %}<tr><td>{{ r.request_code }}</td><td>{{ r.med_name or r.medicine_name_custom }}</td><td>{{ r.pharmacy_name or 'Pending' }}</td><td><span class="badge bg-primary">{{ r.status }}</span></td><td><a href="{{ url_for('patient.track', req_type='medicine', req_id=r.id) }}" class="btn btn-sm btn-outline-primary">Track</a></td></tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

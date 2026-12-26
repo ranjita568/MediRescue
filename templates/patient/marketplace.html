@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h3 class="fw-bold mb-3">Medicine Marketplace</h3>
+    <form class="mr-card p-3 mb-4 row g-2 align-items-end" method="get">
+        <div class="col-md-3"><label class="small text-muted">Search</label><input name="q" value="{{ q }}" class="form-control" placeholder="Medicine or pharmacy"></div>
+        <div class="col-md-2"><label class="small text-muted">Category</label>
+            <select name="category" class="form-select"><option value="">All</option>{% for c in categories %}<option {% if c==category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+        </div>
+        <div class="col-md-2"><label class="small text-muted">City</label>
+            <select name="city" class="form-select"><option value="">All</option>{% for c in cities %}<option {% if c==city %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+        </div>
+        <div class="col-md-3 d-flex gap-3 pb-2">
+            <div class="form-check"><input class="form-check-input" type="checkbox" name="rare" value="1" {% if rare=='1' %}checked{% endif %}><label class="form-check-label small">Rare Only</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" name="in_stock" value="1" {% if in_stock=='1' %}checked{% endif %}><label class="form-check-label small">In Stock</label></div>
+        </div>
+        <div class="col-md-2"><button class="btn btn-primary w-100">Filter</button></div>
+    </form>
+
+    <div class="row g-3">
+        {% for item in listings %}
+        <div class="col-md-4">
+            <div class="mr-card p-3 h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="badge bg-primary-subtle text-primary">{{ item.category }}</span>
+                    <div>
+                        {% if item.is_rare %}<span class="badge bg-warning text-dark">Rare</span>{% endif %}
+                        {% if item.requires_prescription %}<span class="badge bg-danger-subtle text-danger">Rx</span>{% endif %}
+                    </div>
+                </div>
+                <h5 class="fw-bold mb-1">{{ item.name }}</h5>
+                <div class="small text-muted mb-2"><i class="bi bi-shop me-1"></i>{{ item.pharmacy_name }} ({{ item.city }})</div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fs-5 fw-bold text-primary">₹{{ "%.2f"|format(item.price) }}</span>
+                    <span class="badge {% if item.stock_qty > 5 %}bg-success{% elif item.stock_qty > 0 %}bg-warning text-dark{% else %}bg-secondary{% endif %}">{{ item.availability_status }} ({{ item.stock_qty }})</span>
+                </div>
+                <form action="{{ url_for('patient.request_medicine', inv_id=item.inv_id) }}" method="post" enctype="multipart/form-data" class="mt-auto">
+                    <div class="input-group input-group-sm mb-2">
+                        <span class="input-group-text">Qty</span>
+                        <input type="number" name="quantity" value="1" min="1" max="{{ [item.stock_qty,1]|max }}" class="form-control">
+                        <select name="fulfillment_type" class="form-select">
+                            <option>Home Delivery</option>
+                            <option>Hospital Pickup</option>
+                        </select>
+                    </div>
+                    <input name="delivery_address" class="form-control form-control-sm mb-2" placeholder="Delivery address or Hospital name">
+                    {% if item.requires_prescription %}<input type="file" name="prescription" class="form-control form-control-sm mb-2" accept=".png,.jpg,.jpeg,.pdf">{% endif %}
+                    <button class="btn btn-primary btn-sm w-100" type="submit" {% if item.stock_qty==0 %}disabled{% endif %}>Request Medicine</button>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12"><div class="alert alert-info">No matching medicines found. <a href="{{ url_for('patient.rare_request') }}">Submit a Rare Medicine Request</a>.</div></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

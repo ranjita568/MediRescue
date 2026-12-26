@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="mr-card p-4">
+                <h4 class="fw-bold text-primary mb-2">Request a Rare / Unavailable Medicine</h4>
+                <p class="small text-muted">Your request will be visible to authorized pharmacies in MediRescue.</p>
+                <form method="post">
+                    <div class="mb-3"><label class="form-label">Medicine Name</label><input name="medicine_name" class="form-control" required></div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6"><label class="form-label">Quantity</label><input type="number" name="quantity" value="1" min="1" class="form-control"></div>
+                        <div class="col-6"><label class="form-label">Urgency</label><select name="urgency" class="form-select"><option>Urgent</option><option>Critical</option></select></div>
+                    </div>
+                    <div class="mb-3"><label class="form-label">Notes / Dosage</label><textarea name="notes" class="form-control" rows="3"></textarea></div>
+                    <button class="btn btn-primary w-100">Broadcast Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h3 class="fw-bold mb-3">Admin Analytics &amp; Management</h3>
+    <div class="row g-3 mb-4">
+        {% for label, val in [('Users', stats.users), ('Pharmacies', stats.pharmacies), ('Blood Banks', stats.blood_banks), ('Hospitals', stats.hospitals), ('Medicines', stats.medicines), ('Med Requests', stats.med_requests), ('Blood Requests', stats.blood_requests), ('Pending', stats.pending)] %}
+        <div class="col-md-3 col-6"><div class="mr-card p-3"><div class="small text-muted">{{ label }}</div><h3 class="fw-bold text-primary mb-0">{{ val }}</h3></div></div>
+        {% endfor %}
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-6"><div class="mr-card p-3"><h6 class="fw-bold">Blood Inventory by Group</h6><canvas id="bloodChart"></canvas></div></div>
+        <div class="col-md-6"><div class="mr-card p-3"><h6 class="fw-bold">Medicine Request Status</h6><canvas id="reqChart"></canvas></div></div>
+    </div>
+    <div class="mr-card p-3 table-responsive">
+        <h5 class="fw-bold mb-3">Manage Users &amp; Provider Approvals</h5>
+        <table class="table table-sm align-middle">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Approved</th><th>Actions</th></tr></thead>
+            <tbody>{% for u in users %}
+            <tr>
+                <td>{{ u.full_name }}</td><td>{{ u.email }}</td><td><span class="badge bg-secondary">{{ u.role }}</span></td>
+                <td>{% if u.is_approved %}<span class="badge bg-success">Yes</span>{% else %}<span class="badge bg-warning text-dark">Pending</span>{% endif %}</td>
+                <td class="d-flex gap-1">
+                    {% if not u.is_approved %}
+                    <form method="post" action="{{ url_for('admin.user_action') }}"><input type="hidden" name="user_id" value="{{ u.id }}"><input type="hidden" name="action" value="approve"><button class="btn btn-sm btn-success">Approve</button></form>
+                    {% endif %}
+                    <form method="post" action="{{ url_for('admin.user_action') }}"><input type="hidden" name="user_id" value="{{ u.id }}"><input type="hidden" name="action" value="toggle_active"><button class="btn btn-sm btn-outline-danger">{% if u.is_active %}Deactivate{% else %}Activate{% endif %}</button></form>
+                </td>
+            </tr>{% endfor %}</tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+new Chart(document.getElementById('bloodChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ blood_chart|map(attribute='blood_group')|list|tojson }},
+        datasets: [{ label: 'Units', data: {{ blood_chart|map(attribute='units')|list|tojson }}, backgroundColor: '#dc3545' }]
+    }
+});
+new Chart(document.getElementById('reqChart'), {
+    type: 'doughnut',
+    data: {
+        labels: {{ req_chart|map(attribute='status')|list|tojson }},
+        datasets: [{ data: {{ req_chart|map(attribute='cnt')|list|tojson }}, backgroundColor: ['#0d6efd','#198754','#ffc107','#dc3545','#6c757d'] }]
+    }
+});
+</script>
+{% endblock %}

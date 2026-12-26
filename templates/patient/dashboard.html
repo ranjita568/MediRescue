@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h3 class="fw-bold mb-3">Patient Dashboard</h3>
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="mr-card p-3 mb-4">
+                <h5 class="fw-bold mb-3">My Medicine Requests</h5>
+                <div class="table-responsive"><table class="table table-sm align-middle">
+                    <thead><tr><th>Code</th><th>Medicine</th><th>Pharmacy</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                    {% for r in med_requests %}
+                    <tr>
+                        <td class="fw-bold">{{ r.request_code }}</td>
+                        <td>{{ r.med_name or r.medicine_name_custom }} (x{{ r.quantity }})</td>
+                        <td>{{ r.pharmacy_name or 'Awaiting Pharmacy' }}</td>
+                        <td><span class="badge bg-primary">{{ r.status }}</span></td>
+                        <td><a href="{{ url_for('patient.track', req_type='medicine', req_id=r.id) }}" class="btn btn-sm btn-outline-primary">Track</a></td>
+                    </tr>
+                    {% else %}<tr><td colspan="5" class="text-muted text-center">No medicine requests yet.</td></tr>{% endfor %}
+                    </tbody>
+                </table></div>
+            </div>
+            <div class="mr-card p-3">
+                <h5 class="fw-bold mb-3">My Blood Requests</h5>
+                <div class="table-responsive"><table class="table table-sm align-middle">
+                    <thead><tr><th>Code</th><th>Blood Group</th><th>Blood Bank</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                    {% for r in blood_requests %}
+                    <tr>
+                        <td class="fw-bold">{{ r.request_code }}</td>
+                        <td><span class="badge bg-danger">{{ r.blood_group }}</span> {{ r.component }} ({{ r.units_requested }}u)</td>
+                        <td>{{ r.blood_bank_name }}</td>
+                        <td><span class="badge bg-secondary">{{ r.status }}</span></td>
+                        <td><a href="{{ url_for('patient.track', req_type='blood', req_id=r.id) }}" class="btn btn-sm btn-outline-danger">Track</a></td>
+                    </tr>
+                    {% else %}<tr><td colspan="5" class="text-muted text-center">No blood requests yet.</td></tr>{% endfor %}
+                    </tbody>
+                </table></div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="mr-card p-3">
+                <h5 class="fw-bold mb-3"><i class="bi bi-bell me-1"></i>Notifications</h5>
+                {% for n in notifications %}
+                <div class="border-bottom pb-2 mb-2">
+                    <div class="fw-bold small">{{ n.title }}</div>
+                    <div class="small text-muted">{{ n.message }}</div>
+                </div>
+                {% else %}<p class="text-muted small">No notifications.</p>{% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

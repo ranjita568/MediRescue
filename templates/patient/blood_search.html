@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h3 class="fw-bold mb-3"><i class="bi bi-droplet-fill text-danger me-1"></i>Blood Availability Search</h3>
+    <form class="mr-card p-3 mb-4 row g-2 align-items-end" method="get">
+        <div class="col-md-3"><label class="small text-muted">Blood Group</label>
+            <select name="blood_group" class="form-select"><option value="">All</option>{% for g in ['A+','A-','B+','B-','AB+','AB-','O+','O-'] %}<option {% if g==group %}selected{% endif %}>{{ g }}</option>{% endfor %}</select>
+        </div>
+        <div class="col-md-3"><label class="small text-muted">Component</label>
+            <select name="component" class="form-select"><option value="">All</option>{% for c in ['Whole Blood','PRBC','Platelets','Plasma'] %}<option {% if c==component %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+        </div>
+        <div class="col-md-3"><label class="small text-muted">City</label>
+            <select name="city" class="form-select"><option value="">All</option>{% for c in cities %}<option {% if c==city %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+        </div>
+        <div class="col-md-3"><button class="btn btn-danger w-100">Search Blood</button></div>
+    </form>
+    <div class="row g-3">
+        {% for s in stocks %}
+        <div class="col-md-4">
+            <div class="mr-card p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-danger fs-6">{{ s.blood_group }}</span>
+                    <span class="badge bg-success">{{ s.units_available }} units available</span>
+                </div>
+                <h6 class="fw-bold mb-1">{{ s.component }}</h6>
+                <p class="small text-muted mb-2"><i class="bi bi-hospital me-1"></i>{{ s.blood_bank_name }} &middot; {{ s.city }}</p>
+                <form action="{{ url_for('patient.request_blood', inv_id=s.id) }}" method="post">
+                    <div class="input-group input-group-sm mb-2">
+                        <span class="input-group-text">Units</span>
+                        <input type="number" name="units_requested" value="1" min="1" max="{{ s.units_available }}" class="form-control">
+                        <select name="urgency" class="form-select"><option>Urgent</option><option>Critical</option><option>Normal</option></select>
+                    </div>
+                    <input name="patient_name" class="form-control form-control-sm mb-2" placeholder="Patient name" required>
+                    <input name="hospital_name" class="form-control form-control-sm mb-2" placeholder="Hospital name" required>
+                    <button class="btn btn-danger btn-sm w-100">Request Blood</button>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12"><div class="alert alert-warning">No matching blood stock found.</div></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

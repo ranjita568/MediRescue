@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="mr-card p-4">
+                <h4 class="fw-bold text-primary mb-3">Create Your MediRescue Account</h4>
+                <form method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name</label>
+                            <input name="full_name" class="form-control" 
+                                   pattern="[A-Za-z\s]{2,50}" 
+                                   title="Invalid name: please use only letters and spaces (at least 2 characters)." 
+                                   placeholder="e.g. Sowmya N" required>
+                        </div>
+                        <div class="col-md-6"><label class="form-label">Role</label>
+                            <select name="role" class="form-select" id="roleSel" onchange="toggleOrg()">
+                                <option value="patient">Patient</option>
+                                <option value="pharmacy">Pharmacy</option>
+                                <option value="blood_bank">Blood Bank</option>
+                                <option value="hospital">Hospital</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" 
+                                   pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"
+                                   title="Invalid email: please enter a valid email address (e.g. name@gmail.com)." 
+                                   placeholder="e.g. name@gmail.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" name="phone" class="form-control" 
+                                   pattern="[6-9][0-9]{9}" maxlength="10"
+                                   title="Invalid phone number: enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9." 
+                                   placeholder="e.g. 9876543210" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Password</label>
+                            <input type="password" name="password" class="form-control" minlength="6" required>
+                        </div>
+                        <div class="col-md-6"><label class="form-label">City</label><input name="city" class="form-control" value="Bengaluru" required></div>
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            <input name="address" class="form-control"
+                                   pattern="(?=.*[A-Za-z])[A-Za-z0-9\s,.\-/#]{10,200}"
+                                   title="Invalid address: enter a complete address (at least 10 characters, including letters)."
+                                   placeholder="e.g. 12, Cantonment Road, Ballari" required>
+                        </div>
+                        <div id="orgFields" class="row g-3 mt-0 d-none">
+                            <div class="col-md-6"><label class="form-label">Organization Name</label><input name="org_name" class="form-control"></div>
+                            <div class="col-md-6"><label class="form-label">License / Registration No.</label><input name="license_no" class="form-control"></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-100 mt-4" type="submit">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function toggleOrg(){
+    const r = document.getElementById('roleSel').value;
+    document.getElementById('orgFields').classList.toggle('d-none', r==='patient');
+}
+</script>
+{% endblock %}

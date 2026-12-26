@@ -1,0 +1,58 @@
+:root {
+    --mr-blue: #0d6efd;
+    --mr-dark-blue: #0a3d91;
+    --mr-soft-blue: #eef5ff;
+    --mr-red: #dc3545;
+}
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f8fbff;
+    color: #1f2937;
+}
+.hero-section {
+    background: linear-gradient(135deg, #0a3d91 0%, #0d6efd 65%, #3b82f6 100%);
+    color: #fff;
+    border-radius: 0 0 28px 28px;
+}
+.mr-card {
+    border: 1px solid #e6eefc;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(13, 110, 253, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background: #fff;
+}
+.mr-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(13, 110, 253, 0.12);
+}
+.blood-pill {
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #fde2e4;
+}
+.timeline {
+    border-left: 3px solid #0d6efd;
+    padding-left: 20px;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 18px;
+}
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #0d6efd;
+}
+.disclaimer-bar {
+    background: #fff3cd;
+    color: #664d03;
+    font-size: 0.85rem;
+    padding: 8px 16px;
+}

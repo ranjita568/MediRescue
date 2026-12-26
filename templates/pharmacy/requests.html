@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <h3 class="fw-bold mb-3">Incoming Medicine Requests</h3>
+    <div class="mr-card p-3 table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Code</th><th>Patient / Hospital</th><th>Medicine</th><th>Type</th><th>Status</th><th>Update</th></tr></thead>
+            <tbody>
+            {% for r in reqs %}
+            <tr>
+                <td class="fw-bold">{{ r.request_code }} {% if r.is_rare_request %}<span class="badge bg-warning text-dark">Rare</span>{% endif %}</td>
+                <td>{{ r.requester_name }}<br><small class="text-muted">{{ r.phone }}</small></td>
+                <td>{{ r.med_name or r.medicine_name_custom }} (x{{ r.quantity }})</td>
+                <td>{{ r.fulfillment_type }}</td>
+                <td><span class="badge bg-primary">{{ r.status }}</span></td>
+                <td>
+                    <form method="post" class="d-flex gap-1">
+                        <input type="hidden" name="req_id" value="{{ r.id }}">
+                        <select name="status" class="form-select form-select-sm" style="width:150px">
+                            {% for st in ['Accepted','Rejected','Preparing','Ready for Pickup','Dispatched','Delivered','Collected'] %}
+                            <option {% if r.status==st %}selected{% endif %}>{{ st }}</option>
+                            {% endfor %}
+                        </select>
+                        <button class="btn btn-sm btn-success">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">Blood Bank Dashboard</h3>
+        <div>
+            <a href="{{ url_for('blood_bank.inventory') }}" class="btn btn-danger btn-sm">Manage Blood Stock</a>
+            <a href="{{ url_for('blood_bank.requests_view') }}" class="btn btn-outline-danger btn-sm">View Requests ({{ pending }})</a>
+        </div>
+    </div>
+    <div class="row g-3">
+        <div class="col-md-4"><div class="mr-card p-3"><div class="small text-muted">Total Units Available</div><h2 class="fw-bold text-danger">{{ total_units }}</h2></div></div>
+        <div class="col-md-8"><div class="mr-card p-3"><canvas id="bbChart" height="100"></canvas></div></div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+new Chart(document.getElementById('bbChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ by_group|map(attribute='blood_group')|list|tojson }},
+        datasets: [{ label: 'Units Available', data: {{ by_group|map(attribute='units')|list|tojson }}, backgroundColor: '#dc3545' }]
+    }
+});
+</script>
+{% endblock %}
